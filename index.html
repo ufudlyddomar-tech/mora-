@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#627bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حلمي | لازم أوصل">
+<link rel="manifest" id="pwaManifest">
+<title>حلمي | لازم أوصل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#f2f4fa;
+  --ink:#141928;
+  --muted:#6d7891;
+  --accent:#5a74ff;
+  --accent2:#9b82ff;
+  --glass:rgba(255,255,255,.58);
+  --glass-hi:rgba(255,255,255,.84);
+  --stroke:rgba(255,255,255,.88);
+  --rim:inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(130,145,185,.12);
+  --shadow:0 20px 55px rgba(36,46,84,.11);
+  --blur:34px;
+  --r:28px;
+  --spring:cubic-bezier(.175,.885,.32,1.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;color:var(--ink);font-family:Cairo,system-ui,sans-serif;min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(198,218,255,.9) 0,transparent 42%),
+    radial-gradient(circle at 92% 14%,rgba(226,210,255,.85) 0,transparent 40%),
+    radial-gradient(circle at 50% 102%,rgba(202,245,230,.85) 0,transparent 44%),
+    var(--bg);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top) 0 calc(118px + env(safe-area-inset-bottom));
+  transition:background .35s ease, color .3s ease;
+}
+body[data-theme=dark]{
+  --bg:#090d16;
+  --ink:#f4f6ff;
+  --muted:#95a2be;
+  --glass:rgba(22,28,45,.62);
+  --glass-hi:rgba(30,38,60,.82);
+  --stroke:rgba(255,255,255,.13);
+  --rim:inset 0 1px 1px rgba(255,255,255,.18), inset 0 -1px 1px rgba(0,0,0,.35);
+  --shadow:0 24px 65px rgba(0,0,0,.38);
+  background:
+    radial-gradient(circle at 12% 8%,#1e2e54 0,transparent 42%),
+    radial-gradient(circle at 90% 12%,#2c1f47 0,transparent 38%),
+    radial-gradient(circle at 50% 105%,#122b36 0,transparent 42%),
+    #090d16;
+}
+body[data-theme=mint]{
+  --accent:#1eb396;--accent2:#68d6b4;
+  background:radial-gradient(circle at 8% 6%,#c2f0e0 0,transparent 42%),radial-gradient(circle at 92% 14%,#d2f0fa 0,transparent 38%),#ecf9f4;
+}
+body[data-theme=sunset]{
+  --accent:#f97e56;--accent2:#ffba71;
+  background:radial-gradient(circle at 8% 6%,#ffdac9 0,transparent 42%),radial-gradient(circle at 92% 14%,#ffedc2 0,transparent 38%),#fff5ec;
+}
+body[data-theme=sakura]{
+  --accent:#d6649f;--accent2:#ff98c4;
+  background:radial-gradient(circle at 8% 6%,#fbd2e5 0,transparent 42%),radial-gradient(circle at 92% 14%,#e2daff 0,transparent 38%),#fff3f9;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;cursor:pointer;transition:transform .22s var(--spring), opacity .2s, background .25s}
+button:active{transform:scale(.95)}
+.shell{max-width:1040px;margin:auto;padding:16px 16px 28px}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow), var(--rim);
+  backdrop-filter:blur(var(--blur)) saturate(190%);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(190%);
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin:4px 0 20px;padding:10px 14px;border-radius:26px;
+  background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow),var(--rim);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{
+  width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:900;font-size:19px;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 34%,transparent), inset 0 1px 1px rgba(255,255,255,.55);
+}
+.brand h1{font-size:17px;line-height:1.3;margin:0;font-weight:900;letter-spacing:-.2px}
+.brand small{display:block;font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+.head-actions{display:flex;gap:8px}
+.round{
+  width:42px;height:42px;border-radius:50%;background:var(--glass-hi);
+  border:1px solid var(--stroke);box-shadow:var(--rim);
+  display:grid;place-items:center;backdrop-filter:blur(20px);font-size:17px;
+}
+.page{display:none;animation:pageIn .36s cubic-bezier(.16,1,.3,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+
+.hero{
+  border-radius:34px;padding:24px 22px 22px;color:#fff;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 92%,#2b3ea8) 0%,var(--accent) 48%,var(--accent2) 100%);
+  position:relative;overflow:hidden;
+  box-shadow:0 22px 50px color-mix(in srgb,var(--accent) 30%,transparent), inset 0 1px 1px rgba(255,255,255,.48);
+}
+.hero:before{
+  content:'';position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;left:-90px;top:-110px;
+  box-shadow:0 0 0 28px rgba(255,255,255,.06),0 0 0 60px rgba(255,255,255,.04);
+}
+.hero:after{
+  content:'';position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.26),transparent 70%);
+  right:-40px;bottom:-80px;
+}
+.hero-top{font-size:11px;opacity:.88;font-weight:700;letter-spacing:.2px}
+.hero h2{font-size:25px;line-height:1.5;margin:8px 0 5px;font-weight:900;max-width:600px}
+.hero p{margin:0;font-size:12px;opacity:.92;line-height:1.9;max-width:580px}
+.hero-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.hero-pill{
+  border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.18);
+  border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700;
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:16px 0}
+.metric{padding:16px 17px;border-radius:25px;position:relative;overflow:hidden}
+.metric .num{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.2}
+.metric .label{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+
+.section{margin:22px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;gap:8px;padding:0 2px}
+.section-head h3{margin:0;font-size:16px;font-weight:900}
+.section-head small{font-size:10px;color:var(--muted);font-weight:700}
+.card{border-radius:var(--r);padding:17px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.mini{font-size:10px;color:var(--muted);line-height:1.6}
+
+.progress{height:9px;border-radius:99px;background:rgba(130,148,180,.18);overflow:hidden;margin-top:10px;padding:1px}
+.progress b{
+  height:100%;display:block;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+}
+
+.btn{
+  border-radius:16px;padding:10px 15px;
+  background:linear-gradient(140deg,var(--accent),var(--accent2));
+  color:#fff;font-size:12px;font-weight:800;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 28%,transparent), inset 0 1px 1px rgba(255,255,255,.45);
+}
+.btn.ghost{
+  background:var(--glass-hi);color:var(--ink);
+  box-shadow:var(--rim);border:1px solid var(--stroke);
+}
+.btn.red{background:linear-gradient(140deg,#f25c74,#ff8296);box-shadow:0 8px 20px rgba(242,92,116,.26)}
+
+.input{
+  width:100%;background:var(--glass-hi);border:1px solid var(--stroke);
+  box-shadow:inset 0 2px 5px rgba(20,30,60,.04);
+  border-radius:16px;padding:11px 13px;outline:0;transition:border-color .2s, box-shadow .2s;
+}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+textarea.input{min-height:100px;resize:vertical}
+
+.task{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(135,150,180,.14)}
+.task:last-child{border-bottom:0}
+.task input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;border-radius:6px}
+.taskname{flex:1;font-size:12.5px;line-height:1.7;font-weight:600}
+.task.done .taskname{text-decoration:line-through;opacity:.48}
+.tag{
+  font-size:10px;font-weight:800;padding:5px 10px;border-radius:99px;
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+  color:var(--accent);white-space:nowrap;
+}
+.xbtn{background:none;color:var(--muted);font-size:19px;padding:2px 6px}
+.formrow{display:flex;gap:8px;margin-top:8px}
+.formrow>*{min-width:0}
+
+.schedule-item{
+  display:flex;gap:12px;padding:13px;border-radius:20px;
+  background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);margin:8px 0;
+}
+.time{font-size:11px;font-weight:900;color:var(--accent);min-width:58px}
+.schedule-item strong{font-size:12.5px}
+.schedule-item p{font-size:10.5px;color:var(--muted);margin:3px 0 0}
+
+.date-counter{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.counter{
+  border-radius:20px;padding:14px;background:var(--glass-hi);
+  border:1px solid var(--stroke);box-shadow:var(--rim);
+}
+.counter b{font-size:22px;display:block;font-weight:900}
+.counter span{font-size:10px;color:var(--muted);font-weight:600}
+
+/* iOS 18 / VisionOS Floating Dock */
+.dock-area{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;z-index:40;
+  display:flex;justify-content:center;padding:0 12px;pointer-events:none;
+}
+.dock{
+  pointer-events:auto;display:flex;align-items:center;justify-content:space-around;gap:3px;
+  width:min(660px,100%);padding:8px 10px;border-radius:34px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(45px) saturate(210%);-webkit-backdrop-filter:blur(45px) saturate(210%);
+  box-shadow:0 20px 50px rgba(28,36,72,.22), inset 0 1px 1px rgba(255,255,255,.95);
+}
+body[data-theme=dark] .dock{
+  background:rgba(18,24,42,.72);border-color:rgba(255,255,255,.14);
+  box-shadow:0 22px 55px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.16);
+}
+.nav{
+  flex:1;min-width:0;background:none;display:flex;flex-direction:column;align-items:center;
+  gap:3px;color:var(--muted);font-size:8.5px;font-weight:700;padding:0;position:relative;
+}
+.nav .orb{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  transition:transform .38s var(--spring),background .25s,color .25s,box-shadow .25s;position:relative;
+}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav.active{color:var(--accent);font-weight:900}
+.nav.active .orb{
+  background:linear-gradient(145deg,var(--accent),var(--accent2));color:#fff;
+  transform:translateY(-6px) scale(1.1);
+  box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 42%,transparent), inset 0 1px 1px rgba(255,255,255,.65);
+}
+.nav.active .orb:after{
+  content:'';position:absolute;inset:-4px;
+  border:1px solid color-mix(in srgb,var(--accent) 45%,white);border-radius:50%;opacity:.65;
+}
+
+.timer-ring{
+  width:216px;height:216px;border-radius:50%;margin:14px auto;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) 0deg,rgba(150,165,195,.2) 0deg);position:relative;
+  box-shadow:0 16px 38px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.timer-ring:before{
+  content:'';position:absolute;inset:12px;border-radius:50%;
+  background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);
+  backdrop-filter:blur(26px);
+}
+.timer-face{position:relative;text-align:center}
+.timer-face b{font-size:44px;letter-spacing:1px;font-weight:900}
+.timer-face span{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+
+.note{padding:14px;border-radius:21px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);margin:9px 0}
+.note-body{white-space:pre-wrap;line-height:1.9;font-size:12.5px;margin:8px 0}
+.theme-list{display:flex;gap:8px;flex-wrap:wrap}
+.theme-btn{padding:8px 13px;border-radius:99px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);font-size:11px;font-weight:700}
+.theme-btn.selected{outline:2px solid var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--glass-hi))}
+
+.subject{padding:14px;border-radius:21px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);margin:9px 0}
+.lesson{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(135,150,180,.14);font-size:11.5px;font-weight:600;cursor:pointer}
+.lesson:last-child{border:0}
+.lesson input{width:18px;height:18px;accent-color:var(--accent)}
+.lesson span{flex:1}
+.lesson.done span{text-decoration:line-through;opacity:.48}
+
+/* Dynamic Island Style Toast */
+.toast{
+  position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:100;
+  padding:11px 18px;border-radius:999px;
+  background:rgba(20,25,40,.88);color:#fff;border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(24px);box-shadow:0 14px 35px rgba(0,0,0,.28);
+  font-size:12px;font-weight:700;display:none;white-space:nowrap;
+}
+.toast.show{display:block;animation:islandIn .28s var(--spring)}
+@keyframes islandIn{from{opacity:0;transform:translate(-50%,-12px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+
+.empty{text-align:center;color:var(--muted);padding:18px;font-size:12px;font-weight:600}
+.filterbar{display:flex;gap:7px;overflow:auto;padding-bottom:4px}
+.filterbar button{white-space:nowrap}
+.badgebox{display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:9px 12px;border-radius:16px;background:var(--glass-hi);border:1px solid var(--stroke);box-shadow:var(--rim);font-size:11px;font-weight:700}
+.badge.locked{opacity:.38;filter:grayscale(1)}
+.chatbox{max-height:260px;overflow:auto}
+.chatbubble{padding:12px 14px;border-radius:20px;background:var(--glass-hi);border:1px solid var(--stroke);font-size:12px;line-height:1.85;margin:8px 0}
+.chatbubble.user{background:color-mix(in srgb,var(--accent) 14%,var(--glass-hi));border-color:color-mix(in srgb,var(--accent) 30%,var(--stroke))}
+
+@media(min-width:760px){
+  .shell{padding:26px 24px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .hero h2{font-size:31px}
+}
+@media(max-width:370px){
+  .nav .orb{width:35px;height:35px}
+  .nav svg{width:17px;height:17px}
+  .nav{font-size:7.5px}
+  .hero h2{font-size:21px}
+  .metric{padding:13px}
+}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="brand"><div class="mark">✦</div><div><h1 id="brandTitle">حلمي.. لازم أوصل</h1><small>كل يوم أقرب لحلمي · 2026 / 2027</small></div></div><div class="head-actions"><button class="round" onclick="go('settings')" title="إعدادات">⚙</button><button class="round" onclick="showQuickDate()" title="التاريخ">◷</button></div></header>
+<!-- HOME -->
+<section class="page active" id="home"><div class="hero"><div class="hero-top" id="todayDate">اليوم</div><h2 id="heroTitle">حلمي كبير.. وخطوتي النهارده مهمة.</h2><p id="quote">مش لازم أسبق حد، المهم ما أوقفش.</p><div class="hero-row"><span class="hero-pill" id="dayPlanLabel">خطة اليوم</span><span class="hero-pill">🎓 هدفي: الهندسة</span><span class="hero-pill" id="examPill">باقي على الامتحانات</span></div></div>
+<div class="grid"><div class="metric glass"><div class="num" id="todayTotal">0</div><div class="label">مهام اليوم</div></div><div class="metric glass"><div class="num" id="todayDone">0</div><div class="label">اتعملت</div></div><div class="metric glass"><div class="num" id="focusSessions">0</div><div class="label">جلسات تركيز</div></div><div class="metric glass"><div class="num" id="streak">0</div><div class="label">أيام إنجاز</div></div></div>
+<section class="section"><div class="section-head"><h3>تقدم يومك</h3><small id="percent">0%</small></div><div class="card glass"><div class="row between"><b>بهدوء.. خطوة خطوة</b><span class="tag" id="dayStatus">ابدأ بمهمة</span></div><div class="progress"><b id="progress"></b></div><div class="mini" style="margin-top:8px" id="progressHint">كل مهمة بتخلصها بتفرق.</div></div></section>
+<section class="section"><div class="section-head"><h3>خطة النهارده</h3><button class="btn ghost" onclick="go('plan')">عرض كاملة</button></div><div class="card glass" id="todayTasks"></div></section>
+<section class="section"><div class="section-head"><h3>بكرة مستنيك</h3><small id="tomorrowName"></small></div><div class="card glass"><div id="tomorrowPreview"></div><button class="btn ghost" style="width:100%;margin-top:10px" onclick="go('plan')">افتح خطة بكرة</button></div></section>
+<section class="section"><div class="section-head"><h3>عدادات الطريق</h3><small>بداية الخطة 1 ديسمبر</small></div><div class="card glass"><div class="date-counter" id="countdown"></div></div></section>
+<section class="section"><div class="section-head"><h3>علامات الطريق</h3></div><div class="card glass"><div class="badgebox" id="badges"></div></div></section></section>
+<!-- PLAN -->
+<section class="page" id="plan"><div class="section-head"><h3>خطة الأيام</h3><small>تتغير حسب التاريخ تلقائيًا</small></div><div class="card glass"><div class="row between"><div><b id="planDateTitle">خطة اليوم</b><div class="mini">اختار يوم، وشوف دروسك والمهام المقترحة</div></div><button class="btn ghost" onclick="jumpToday()">اليوم</button></div><div class="formrow"><input type="date" class="input" id="planDate" onchange="renderPlan()"><button class="btn" onclick="generateDayPlan()">تجهيز خطة اليوم</button></div></div><div class="section"><div class="section-head"><h3>الحصص الخارجية</h3></div><div class="card glass" id="externalSchedule"></div></div><div class="section"><div class="section-head"><h3>مهام اليوم المحدد</h3><small id="planProgress"></small></div><div class="card glass" id="planTasks"></div><div class="formrow"><input class="input" id="taskAddInput" placeholder="أضيف مهمة من عندك"><button class="btn" onclick="addTaskToDate()">إضافة</button></div></div><div class="section"><div class="section-head"><h3>الخطة المقترحة</h3></div><div class="card glass" id="suggestedPlan"></div></div></section>
+<!-- SYLLABUS -->
+<section class="page" id="syllabus"><div class="section-head"><h3>المتراكم والمواد</h3><small>علّم اللي خلصته</small></div><div class="card glass"><div class="formrow"><input class="input" id="lessonSearch" placeholder="ابحث عن درس أو مادة" oninput="renderSyllabus()"><button class="btn ghost" onclick="clearSearch()">×</button></div><div class="mini" style="margin-top:9px">المحتوى مبدئي حسب تقسيمات المراجعة، عدّل أو أضف الدروس حسب كتابك.</div></div><div id="subjects"></div></section>
+<!-- FOCUS -->
+<section class="page" id="focus"><div class="section-head"><h3>وضع التركيز</h3><small>جلسة واحدة كفاية كبداية</small></div><div class="card glass" style="text-align:center"><div class="timer-ring" id="timerRing"><div class="timer-face"><b id="timer">25:00</b><span id="timerLabel">وقت التركيز</span></div></div><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" id="timerStart" onclick="toggleTimer()">ابدأ</button><button class="btn ghost" onclick="resetTimer()">إعادة</button></div><div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap"><button class="btn ghost" onclick="setTimer(15)">15 دقيقة</button><button class="btn ghost" onclick="setTimer(25)">25 دقيقة</button><button class="btn ghost" onclick="setTimer(45)">45 دقيقة</button><button class="btn ghost" onclick="setTimer(60)">60 دقيقة</button></div></div><div class="section"><div class="section-head"><h3>ابدأ بمهمة</h3></div><div class="card glass" id="focusPick"></div></div><div class="section"><div class="section-head"><h3>إحصائيات التركيز</h3></div><div class="card glass"><div class="date-counter"><div class="counter"><b id="focusTotalStat">0</b><span>جلسات مكتملة</span></div><div class="counter"><b id="focusMinutesStat">0</b><span>دقائق تركيز مسجلة</span></div></div></div></div></section>
+<!-- NOTES -->
+<section class="page" id="notes"><div class="section-head"><h3>دفتر الطريق</h3><small>ملاحظات، أسئلة، وأفكار</small></div><div class="card glass"><input class="input" id="noteTitle" placeholder="عنوان الملاحظة / المادة"><textarea class="input" id="noteText" placeholder="اكتب هنا.. سؤال، نقطة مش فاهمها، أو ملحوظة من المدرس" style="margin-top:9px"></textarea><div class="formrow" style="margin-top:9px"><select class="input" id="noteTag"><option>عام</option><option>رياضيات</option><option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>جيولوجيا</option><option>شرعي</option><option>عربي</option><option>إنجليزي</option></select><button class="btn" onclick="addNote()">حفظ</button></div></div><div id="notesList"></div></section>
+<!-- AI -->
+<section class="page" id="companion"><div class="section-head"><h3>رفيق الخطة</h3><small>مساعد تنظيم تجريبي</small></div><div class="card glass"><div class="chatbox" id="chatLog"><div class="chatbubble">أنا هنا أساعدك ترتّب وقتك. اختر سؤال سريع أو اكتب اللي محتاجه. (المساعد المحلي لا يتصل بنموذج ذكاء اصطناعي خارجي.)</div></div><div class="filterbar" style="margin:9px 0"><button class="theme-btn" onclick="quickAI('رتب لي مهام النهارده')">رتب يومي</button><button class="theme-btn" onclick="quickAI('أنا مرهق، خفف الخطة')">أنا مرهق</button><button class="theme-btn" onclick="quickAI('إيه أذاكر دلوقتي؟')">أذاكر إيه؟</button></div><div class="formrow"><input class="input" id="aiInput" placeholder="اكتب سؤالك.." onkeydown="if(event.key==='Enter')sendAI()"><button class="btn" onclick="sendAI()">إرسال</button></div></div></section>
+<!-- SETTINGS -->
+<section class="page" id="settings"><div class="section-head"><h3>إعدادات رحلتك</h3><small>تخصيص وحفظ</small></div><div class="card glass"><div class="section-head"><h3>اسم الرحلة</h3></div><input class="input" id="journeyName" value="حلمي.. لازم أوصل" placeholder="اكتب عنوانك"><button class="btn" style="margin-top:9px" onclick="saveTitle()">حفظ العنوان</button></div><div class="card glass"><div class="section-head"><h3>المواعيد الأساسية</h3><small>افتراضيًا البداية 1-12 والامتحانات 1-6</small></div><label class="mini">بداية الخطة</label><input class="input" type="date" id="startDate"><label class="mini">بداية المراجعة النهائية</label><input class="input" type="date" id="reviewDate" style="margin-top:8px"><label class="mini">أول امتحان (تقريبي)</label><input class="input" type="date" id="examDate" style="margin-top:8px"><label class="mini">نهاية الامتحانات (تقريبية)</label><input class="input" type="date" id="endDate" style="margin-top:8px"><button class="btn" style="margin-top:10px" onclick="saveDates()">حفظ المواعيد</button></div><div class="card glass"><div class="section-head"><h3>المظهر</h3></div><div class="theme-list"><button class="theme-btn" data-theme="light" onclick="setTheme('light')">iOS Light</button><button class="theme-btn" data-theme="dark" onclick="setTheme('dark')">Midnight</button><button class="theme-btn" data-theme="mint" onclick="setTheme('mint')">Mint</button><button class="theme-btn" data-theme="sunset" onclick="setTheme('sunset')">Sunset</button><button class="theme-btn" data-theme="sakura" onclick="setTheme('sakura')">Sakura</button></div></div><div class="card glass"><div class="section-head"><h3>الإشعارات</h3></div><p class="mini">الإشعارات تحتاج إذن المتصفح. قد لا تعمل إذا الصفحة مغلقة أو النظام أوقفها.</p><button class="btn ghost" onclick="enableNotifications()">تفعيل إشعارات المتصفح</button></div><div class="card glass"><div class="section-head"><h3>نسخة احتياطية</h3></div><div class="row" style="flex-wrap:wrap"><button class="btn" onclick="exportBackup()">تصدير البيانات</button><label class="btn ghost">استيراد<input type="file" accept="application/json" onchange="importBackup(event)" hidden></label></div><button class="btn red" style="margin-top:12px" onclick="resetAll()">مسح بيانات الجهاز</button></div></section>
+</div>
+<!-- DOCK -->
+<div class="dock-area"><nav class="dock" aria-label="التنقل الرئيسي">
+<button class="nav active" data-page="home" onclick="go('home')"><span class="orb"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span>الرئيسية</span></button>
+<button class="nav" data-page="plan" onclick="go('plan')"><span class="orb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 9h16M8 13h3M8 17h6"/></svg></span><span>الخطة</span></button>
+<button class="nav" data-page="syllabus" onclick="go('syllabus')"><span class="orb"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5V22M8 6h8M8 10h8M8 14h5"/></svg></span><span>المتراكم</span></button>
+<button class="nav" data-page="focus" onclick="go('focus')"><span class="orb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M9 2h6"/></svg></span><span>التركيز</span></button>
+<button class="nav" data-page="notes" onclick="go('notes')"><span class="orb"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span><span>الدفتر</span></button>
+<button class="nav" data-page="companion" onclick="go('companion')"><span class="orb"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg></span><span>الرفيق</span></button>
+</nav></div><div class="toast" id="toast"></div>
+<script>
+// PWA Dynamic Manifest & Icon Setup for Home Screen App Installation
+(function setupPWA(){
+  try{
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a74ff"/><stop offset="100%" stop-color="#9b82ff"/></linearGradient></defs><rect width="512" height="512" rx="115" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-size="250" font-family="sans-serif" font-weight="bold">✦</text></svg>`;
+    const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+    const manifest = {
+      name: 'حلمي | لازم أوصل',
+      short_name: 'حلمي',
+      start_url: location.href,
+      display: 'standalone',
+      background_color: '#f2f4fa',
+      theme_color: '#5a74ff',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+    document.getElementById('pwaManifest').href = URL.createObjectURL(mBlob);
+  }catch(e){}
+})();
+
+const KEY='dreampath_os_v3',OLD='study98_v1';const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const isoAdd=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const dayName=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long'});const niceDate=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const weekly={0:['فيزياء','أحياء','عربي'],1:['رياضيات','كيمياء','جيولوجيا','عربي'],2:['رياضيات','شرعي','إنجليزي'],3:['فيزياء','أحياء','عربي'],4:['رياضيات','كيمياء','جيولوجيا'],5:[],6:['رياضيات','شرعي','إنجليزي']};
+const classTimes=['11:00–12:00','12:00–1:00','1:00–2:00','2:00–3:00','3:00–4:00','4:00–5:00'];
+const backlog={
+'فيزياء':['التيار الكهربي وقانون أوم','توصيل المقاومات','قوانين كيرشوف','التأثير المغناطيسي للتيار','أجهزة القياس الكهربي','الحث الكهرومغناطيسي','قانون فاراداي','الحث الذاتي والمتبادل','المولد الكهربي','المحول الكهربي','المحرك الكهربي','حل تدريبات ومراجعة'],
+'كيمياء':['مدخل الكيمياء العضوية','الهيدروكربونات','الألكانات والميثان','الألكينات','الألكاينات','الهيدروكربونات الحلقية','البنزين','مشتقات البنزين','الكحولات','الفينولات','تدريبات العضوية'],
+'رياضيات':['مراجعة أساسيات الاستاتيكا','الاتزان','العزوم','الاحتكاك','مراجعة التفاضل','تطبيقات التفاضل','الديناميكا','الحركة في خط مستقيم','الجبر','المصفوفات/المحددات حسب المنهج','الهندسة الفراغية','تدريبات شاملة'],
+'أحياء':['الخلية','الدعامة في النبات','الدعامة في الإنسان','الحركة','الهرمونات','التكاثر','التكاثر في النبات','التكاثر في الإنسان','مراجعة الفصل الأول','مراجعة الفصل الثاني','حل أسئلة'],
+'جيولوجيا':['مكونات الأرض','المعادن','الصخور','التراكيب الجيولوجية','الجيولوجيا الاقتصادية','العمليات الداخلية','العمليات الخارجية','مراجعة وحل شامل'],
+'إنجليزي':['Unit 1 مراجعة','Unit 2 مراجعة','Unit 3 مراجعة','Unit 4 مراجعة','Unit 5 مراجعة','Unit 6 مراجعة','Grammar review','Vocabulary review','Writing & practice'],
+'فقه':['الطلاق','الرجعة','الرضاع','الحضانة','كتاب الجنايات','حد الزنا','حد القذف','حد شرب الخمر','حد السرقة','قطع الطريق','الصيد والذبائح','الأضحية'],
+'حديث':['الأطعمة والسلام','حرمة المسلم','قتال المسلمين','الشهادتان','حرمة الدم','طاعة الرسول','الأعمال والجزاء','حسن الخلق','بر الوالدين','القرآن','الزهد','مراجعة الأحاديث'],
+'تفسير':['الذاريات 1–8','الطور 1','الطور 2','الطور 3','الطور 4','مراجعة السورتين'],
+'توحيد':['الملائكة','الجن والشياطين','الموت','قبض أرواح الصالحين','النفخ في الصور','الروح','سؤال القبر','البعث والحساب','الآخرة','الشفاعة','الأعمال','التوبة','الكبائر والصغائر'],
+'نحو':['النداء','موضوعات متعلقة بالنداء','إعراب الفعل','الجزم','الشرط'],
+'صرف':['همزة الوصل والقطع','الإبدال والإعلال','تحولات الهمزة','تحولات الواو والياء','تحولات الألف','افتعل','التاء المربوطة والهاء','مراجعة تطبيقية'],
+'أدب ونصوص':['عوامل النهضة الأدبية','مدارس الشعر','نهج البردة','صخرة الملتقى','طيف سميرة']};
+const quotes=['مش لازم أسبق حد، المهم ما أوقفش.','أنا ببني مستقبلي خطوة خطوة، حتى لو الطريق طويل.','التعب النهارده مش تعريف ليا؛ هو يوم وهيعدّي.','مفيش يوم صغير في رحلة كبيرة.','اللي أقدر عليه النهارده، أعمله بإتقان.','مش محتاج أكون مثالي؛ محتاج أكون مستمر.','كل صفحة بذاكرها بتقربني من حلمي.','أنا أستحق أدي حلمي فرصة حقيقية.','ابدأ من المكان اللي أنت فيه، وبالوقت اللي عندك.','الهدوء، الاستمرار، والتوكل.. دول طريقي.'];
+let D={title:'حلمي.. لازم أوصل',theme:'light',start:'2026-12-01',review:'2027-05-01',exam:'2027-06-01',end:'2027-06-30',tasks:[],lessonDone:{},notes:[],sessions:0,minutes:0,streak:0,lastStreak:'',dayRecords:{},quote:'',focusTask:'',customPlan:{},chat:[]};let tSec=25*60,timer=null,isRunning=false;
+function save(){localStorage.setItem(KEY,JSON.stringify(D));renderAll()};function load(){try{let raw=localStorage.getItem(KEY);if(raw)D=Object.assign(D,JSON.parse(raw));else{let old=localStorage.getItem(OLD);if(old){let o=JSON.parse(old);D.tasks=(o.tasks||[]).map(t=>({id:Date.now()+Math.random(),date:todayISO(),text:t.text||t.name||'مهمة قديمة',done:!!t.done,kind:'مهمة'}));D.sessions=o.focusSessions||0;}}}catch(e){};if(!D.tasks.some(t=>t.date===todayISO()))D.tasks.push(...defaultTasks(todayISO()));applyTheme();document.getElementById('journeyName').value=D.title;document.getElementById('startDate').value=D.start;document.getElementById('reviewDate').value=D.review;document.getElementById('examDate').value=D.exam;document.getElementById('endDate').value=D.end;save();randomQuote()}
+function defaultTasks(date){let day=new Date(date+'T12:00:00').getDay(),classes=weekly[day]||[],tasks=[];if(classes.length)tasks.push({text:'بعد الحصص: راحة وأكل وترتيب شنطة/ملاحظات',kind:'روتين'});tasks.push({text:'مراجعة درس النهارده من الحصة الخارجية',kind:'مراجعة'});tasks.push({text:'حل 20–30 دقيقة على درس اليوم',kind:'تطبيق'});tasks.push({text:'جلسة متراكم واحدة (اختار درس محدد)',kind:'متراكم'});tasks.push({text:'إنجليزي 20 دقيقة أو مراجعة كلمات',kind:'خفيف'});tasks.push({text:'تجهيز أول مهمة لبكرة',kind:'تجهيز'});return tasks.map((t,i)=>({...t,id:Date.now()+i+Math.random(),date,done:false}))}
+function ensureDay(date){if(!D.tasks.some(t=>t.date===date))D.tasks.push(...defaultTasks(date));}
+function applyTheme(){document.body.dataset.theme=D.theme==='light'?'':D.theme;document.querySelectorAll('.theme-btn[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===D.theme))}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='plan')renderPlan();if(id==='syllabus')renderSyllabus();if(id==='focus')renderFocusPick();if(id==='notes')renderNotes();if(id==='companion')renderChat()}
+function randomQuote(){let choices=quotes.filter(q=>q!==D.quote);D.quote=choices[Math.floor(Math.random()*choices.length)]||quotes[0];document.getElementById('quote').textContent=D.quote;localStorage.setItem(KEY,JSON.stringify(D))}
+function tasksFor(date){return D.tasks.filter(t=>t.date===date)}function taskHTML(t,date){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><span class="taskname">${esc(t.text)}</span><span class="tag">${esc(t.kind||'مهمة')}</span><button class="xbtn" onclick="deleteTask('${t.id}')">×</button></div>`}
+function renderHome(){let today=todayISO();ensureDay(today);let tasks=tasksFor(today),done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;document.getElementById('todayDate').textContent=niceDate(today);document.getElementById('todayTotal').textContent=tasks.length;document.getElementById('todayDone').textContent=done;document.getElementById('focusSessions').textContent=D.sessions;document.getElementById('streak').textContent=D.streak;document.getElementById('percent').textContent=pct+'%';document.getElementById('progress').style.width=pct+'%';document.getElementById('dayStatus').textContent=pct===100?'اكتمل اليوم ✨':done?'مكمل كويس':'ابدأ واحدة';document.getElementById('progressHint').textContent=pct===100?'يومك اتقفل بإنجاز جميل.':`${done} من ${tasks.length} مهام. خليك مرن ومش مطلوب الكمال.`;document.getElementById('todayTasks').innerHTML=tasks.slice(0,5).map(t=>taskHTML(t,today)).join('')+ (tasks.length>5?`<div class="mini">+ ${tasks.length-5} مهام أخرى في صفحة الخطة</div>`:'');document.getElementById('dayPlanLabel').textContent=weekly[new Date(today+'T12:00:00').getDay()].length?'عندك حصص خارجية النهارده':'يوم بدون حصص خارجية';document.getElementById('examPill').textContent=countdownDays(D.exam)+' يوم للامتحان التقريبي';let tomorrow=isoAdd(today,1),tm=weekly[new Date(tomorrow+'T12:00:00').getDay()];document.getElementById('tomorrowName').textContent=dayName(tomorrow)+' · '+niceDate(tomorrow);document.getElementById('tomorrowPreview').innerHTML=`<b>${tm.length?'حصص بكرة: '+tm.join('، '):'بكرة يوم بدون حصص خارجية'}</b><div class="mini" style="margin-top:8px">${tasksFor(tomorrow).length?'الخطة متجهزة بالفعل.':'هتتجهز خطة مناسبة تلقائيًا لما تفتح يوم بكرة.'}</div>`;renderCountdown();renderBadges()}
+function renderPlan(){let date=document.getElementById('planDate').value||todayISO();ensureDay(date);document.getElementById('planDateTitle').textContent='خطة '+dayName(date)+' · '+niceDate(date);let day=new Date(date+'T12:00:00').getDay(),classes=weekly[day]||[];document.getElementById('externalSchedule').innerHTML=classes.length?classes.map((c,i)=>`<div class="schedule-item"><div class="time">${classTimes[i]||'11–5'}</div><div><strong>${esc(c)} · حصة خارجية</strong><p>وقت الدرس حسب ترتيب جدول اليوم</p></div></div>`).join(''):'<div class="empty">مفيش حصص خارجية مسجلة لليوم ده — مناسب للمتراكم والراحة.</div>';let list=tasksFor(date);document.getElementById('planTasks').innerHTML=list.map(t=>taskHTML(t,date)).join('')||'<div class="empty">لا توجد مهام بعد.</div>';document.getElementById('planProgress').textContent=list.filter(t=>t.done).length+'/'+list.length+' منجزة';document.getElementById('suggestedPlan').innerHTML=suggestSchedule(date,classes);}
+function suggestSchedule(date,classes){let day=new Date(date+'T12:00:00').getDay(),lines=[];if(classes.length){lines.push(['11:00–5:00','الحصص الخارجية: '+classes.join(' · ')]);lines.push(['5:00–6:30','راحة، أكل، وصلاة حسب وقتك']);lines.push(['6:30–7:15','مراجعة درس واحد من حصص اليوم']);lines.push(['7:30–8:15','حل واجب / تطبيق على الدرس']);lines.push(['8:30–9:15','جلسة متراكم واحدة']);lines.push(['9:30–9:50','إنجليزي خفيف أو تجهيز بكرة']);}else{lines.push(['صباحًا','راحة ونوم كفاية، ثم ترتيب اليوم']);lines.push(['جلسة 1','مادة علمية متراكم (45–60 دقيقة)']);lines.push(['راحة','راحة قصيرة بعيد عن الموبايل']);lines.push(['جلسة 2','مادة شرعي/عربي (45 دقيقة)']);lines.push(['جلسة 3','حل أسئلة ومراجعة (30–45 دقيقة)']);lines.push(['آخر اليوم','تجهيز خطة بكرة ووقت حر']);}return lines.map(x=>`<div class="schedule-item"><div class="time">${x[0]}</div><div><strong>${x[1]}</strong></div></div>`).join('')}
+function toggleTask(id){let t=D.tasks.find(x=>String(x.id)===String(id));if(!t)return;t.done=!t.done;if(t.done){let day=t.date;if(D.dayRecords[day]===undefined)D.dayRecords[day]=true;if(D.lastStreak!==day){let prev=isoAdd(day,-1);D.streak=D.lastStreak===prev?(D.streak||0)+1:1;D.lastStreak=day;}}save()}
+function deleteTask(id){D.tasks=D.tasks.filter(t=>String(t.id)!==String(id));save()}function addTaskToDate(){let date=document.getElementById('planDate').value||todayISO(),inp=document.getElementById('taskAddInput'),s=inp.value.trim();if(!s)return;D.tasks.push({id:Date.now()+Math.random(),date,text:s,done:false,kind:'إضافية'});inp.value='';save();renderPlan();toast('أضفنا المهمة')}
+function generateDayPlan(){let d=document.getElementById('planDate').value||todayISO();if(!tasksFor(d).length)ensureDay(d);renderPlan();save();toast('خطة اليوم جاهزة')}
+function jumpToday(){document.getElementById('planDate').value=todayISO();renderPlan()}function showQuickDate(){toast(niceDate(todayISO()))}
+function renderCountdown(){let items=[['لبداية الخطة',D.start],['للمراجعة النهائية',D.review],['لأول امتحان',D.exam],['لنهاية الامتحانات',D.end]];document.getElementById('countdown').innerHTML=items.map(([label,date])=>{let n=countdownDays(date);return `<div class="counter"><b>${n<0?'عدّى':n+' يوم'}</b><span>${label}<br>${date||'حدد التاريخ من الإعدادات'}</span></div>`}).join('')}
+function countdownDays(date){if(!date)return 0;let a=new Date(todayISO()+'T00:00:00'),b=new Date(date+'T00:00:00');return Math.ceil((b-a)/86400000)}
+function renderBadges(){let completed=D.tasks.filter(t=>t.done).length,items=[['🌱','أول خطوة',completed>=1],['⏳','أول جلسة تركيز',D.sessions>=1],['📘','10 مهام مكتملة',completed>=10],['🔥','5 جلسات',D.sessions>=5],['🏆','50 مهمة مكتملة',completed>=50],['🧭','أسبوع متابعة',D.streak>=7]];document.getElementById('badges').innerHTML=items.map(([i,n,ok])=>`<span class="badge ${ok?'':'locked'}">${i} ${n}</span>`).join('')}
+function renderSyllabus(){let q=document.getElementById('lessonSearch').value.trim().toLowerCase();let html='';for(let [subject,lessons] of Object.entries(backlog)){let filtered=lessons.filter(l=>(subject+' '+l).toLowerCase().includes(q));if(!filtered.length)continue;let done=filtered.filter(l=>D.lessonDone[subject+'|'+l]).length;html+=`<div class="subject"><div class="row between"><b>${subject}</b><span class="tag">${done}/${filtered.length}</span></div><div class="progress"><b style="width:${filtered.length?done/filtered.length*100:0}%"></b></div>${filtered.map(l=>{let key=subject+'|'+l,checked=!!D.lessonDone[key];return `<label class="lesson ${checked?'done':''}"><input type="checkbox" ${checked?'checked':''} onchange="markLesson('${escAttr(key)}',this.checked)"><span>${esc(l)}</span></label>`}).join('')}</div>`}document.getElementById('subjects').innerHTML=html||'<div class="empty">مفيش نتيجة بحث</div>'}
+function markLesson(key,val){D.lessonDone[key]=val;save();renderSyllabus()}function clearSearch(){document.getElementById('lessonSearch').value='';renderSyllabus()}
+function renderFocusPick(){let open=tasksFor(todayISO()).filter(t=>!t.done);document.getElementById('focusPick').innerHTML=open.length?open.map(t=>`<div class="task"><span class="taskname">${esc(t.text)}</span><button class="btn ghost" onclick="setFocusTask('${t.id}')">اختيار</button></div>`).join(''):'<div class="empty">كل المهام اتعملت أو مفيش مهام. ابدأ من صفحة الخطة.</div>';document.getElementById('focusTotalStat').textContent=D.sessions;document.getElementById('focusMinutesStat').textContent=D.minutes}
+function setFocusTask(id){let task=D.tasks.find(t=>String(t.id)===String(id));D.focusTask=task?.text||'';save();toast('اختارنا المهمة للجلسة')}
+function updateTimerFace(){let m=Math.floor(tSec/60),s=tSec%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');let total=timerDuration*60,deg=Math.max(0,Math.min(360,360*(1-tSec/total)));document.getElementById('timerRing').style.background=`conic-gradient(var(--accent) ${deg}deg,rgba(150,165,195,.2) ${deg}deg)`}
+let timerDuration=25;function toggleTimer(){if(isRunning){clearInterval(timer);isRunning=false;document.getElementById('timerStart').textContent='استكمال';return}isRunning=true;document.getElementById('timerStart').textContent='إيقاف';timer=setInterval(()=>{tSec--;updateTimerFace();if(tSec<=0){clearInterval(timer);isRunning=false;D.sessions++;D.minutes+=timerDuration;save();document.getElementById('timerStart').textContent='ابدأ';toast('خلصت جلسة! خد راحة بسيطة.');if(Notification.permission==='granted')new Notification('حلمي.. لازم أوصل',{body:'جلسة تركيز انتهت. راحة قصيرة ثم كمل براحة.'});tSec=timerDuration*60;updateTimerFace()}},1000)}function resetTimer(){clearInterval(timer);isRunning=false;tSec=timerDuration*60;document.getElementById('timerStart').textContent='ابدأ';updateTimerFace()}function setTimer(m){timerDuration=m;resetTimer();toast('ضبطنا '+m+' دقيقة')}
+function addNote(){let title=document.getElementById('noteTitle').value.trim()||'ملاحظة',body=document.getElementById('noteText').value.trim();if(!body)return toast('اكتب محتوى الملاحظة');D.notes.unshift({id:Date.now(),title,body,tag:document.getElementById('noteTag').value,date:new Date().toLocaleString('ar-EG')});document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';save();renderNotes();toast('اتحفظت في الدفتر')}
+function renderNotes(){document.getElementById('notesList').innerHTML=D.notes.map(n=>`<div class="note glass"><div class="row between"><b>${esc(n.title)}</b><button class="xbtn" onclick="delNote('${n.id}')">×</button></div><span class="tag">${esc(n.tag||'عام')}</span><div class="note-body">${esc(n.body)}</div><div class="mini">${esc(n.date||'')}</div></div>`).join('')||'<div class="empty">دفتر جديد.. اكتب أول ملحوظة.</div>'}function delNote(id){D.notes=D.notes.filter(n=>String(n.id)!==String(id));save()}
+function setTheme(t){D.theme=t;applyTheme();save();toast('تم تغيير المظهر')}
+function saveTitle(){D.title=document.getElementById('journeyName').value.trim()||'حلمي.. لازم أوصل';document.getElementById('brandTitle').textContent=D.title;document.getElementById('heroTitle').textContent=D.title+'.. خطوة كل يوم';save();toast('حفظنا عنوان الرحلة')}
+function saveDates(){D.start=document.getElementById('startDate').value;D.review=document.getElementById('reviewDate').value;D.exam=document.getElementById('examDate').value;D.end=document.getElementById('endDate').value;save();toast('حفظنا المواعيد')}
+function enableNotifications(){if(!('Notification'in window))return toast('المتصفح لا يدعم الإشعارات');Notification.requestPermission().then(p=>toast(p==='granted'?'الإشعارات اتفعلت':'الإذن لم يتم'))}
+function exportBackup(){let blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dreampath-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{D=Object.assign(D,JSON.parse(r.result));save();toast('تم استرجاع النسخة')}catch{toast('ملف غير صالح')}};r.readAsText(f)}function resetAll(){if(confirm('متأكد؟ سيتم مسح البيانات المحفوظة محليًا.')){localStorage.removeItem(KEY);location.reload()}}
+function quickAI(q){document.getElementById('aiInput').value=q;sendAI()}function sendAI(){let input=document.getElementById('aiInput'),q=input.value.trim();if(!q)return;D.chat.push({who:'user',text:q});let ans=localAdvice(q);D.chat.push({who:'assistant',text:ans});input.value='';save();renderChat()}function renderChat(){let box=document.getElementById('chatLog');box.innerHTML=D.chat.map(m=>`<div class="chatbubble ${m.who==='user'?'user':''}"><b>${m.who==='user'?'أنت':'رفيق الخطة'}:</b><br>${esc(m.text)}</div>`).join('')||'<div class="chatbubble">اكتب سؤالك أو اختار اقتراحًا سريعًا.</div>';box.scrollTop=box.scrollHeight}
+function localAdvice(q){if(q.includes('مرهق')||q.includes('تعب'))return 'خفف الخطة بدل ما تلغي اليوم كله: خُد راحة مناسبة، وبعدها مهمة قصيرة 15–20 دقيقة لو طاقتك تسمح. النوم والراحة جزء من الاستعداد.';if(q.includes('رتب')||q.includes('يومي')){let open=tasksFor(todayISO()).filter(t=>!t.done);return open.length?`عندك ${open.length} مهام مفتوحة. ابدأ بمراجعة درس اليوم، بعدها تدريب، ثم متراكم واحد فقط. لو اليوم فيه حصص، لا تزود حمل الليل.`:'قائمة اليوم خفيفة؛ أضف 2–3 مهام محددة فقط.'}if(q.includes('أذاكر')||q.includes('دلوقتي'))return D.focusTask?'المهمة اللي اخترتها للتركيز: '+D.focusTask+'. افتح المؤقت وابدأ 25 دقيقة.':'اختار أول مهمة غير مكتملة من خطة اليوم. لو محتار، مراجعة درس الحصة ثم حل 3–5 أسئلة بداية مناسبة.';if(q.includes('بكرة'))return 'بكرة: راجع الحصص المقررة في صفحة الخطة، وخلي بعد كل يوم حصص مراجعة قصيرة + تطبيق + متراكم واحد. ما تملأش اليوم كله.';return 'ده مساعد محلي تجريبي غير متصل بنموذج AI. أقدر أساعدك في اقتراح تنظيم بناءً على مهامك الحالية. الاتصال بذكاء اصطناعي حقيقي يحتاج خدمة خارجية وربطًا آمنًا.'}
+function renderAll(){document.getElementById('brandTitle').textContent=D.title;document.getElementById('heroTitle').textContent=D.title+'.. وخطوتي النهارده مهمة';renderHome();if(document.getElementById('plan').classList.contains('active'))renderPlan();if(document.getElementById('syllabus').classList.contains('active'))renderSyllabus();if(document.getElementById('focus').classList.contains('active'))renderFocusPick();if(document.getElementById('notes').classList.contains('active'))renderNotes();renderCountdown();renderBadges();updateTimerFace()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escAttr(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+function toast(s){let el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+load();document.getElementById('planDate').value=todayISO();renderPlan();updateTimerFace();
+</script>
+</body>
+</html>
