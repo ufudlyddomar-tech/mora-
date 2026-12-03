@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef3f1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ENGINEER IN MAKING">
-<title>ENGINEER IN MAKING | هدف كلية الهندسة 94%</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مذاكرتي">
+<meta name="application-name" content="مذاكرتي">
+<title>مذاكرتي | ENGINEER IN MAKING</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -96,9 +98,10 @@ header{
   width:43px;height:43px;border-radius:15px;
   background:linear-gradient(145deg,var(--accent),var(--accent-2));
   display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900;
-  box-shadow:0 8px 20px var(--accent-soft);
+  box-shadow:0 8px 20px var(--accent-soft);overflow:hidden;
 }
-.brand h1{font-size:13px;margin:0;font-weight:900;letter-spacing:.25px;direction:ltr}
+.logo img,.welcome-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:13px;margin:0;font-weight:900;letter-spacing:.25px}
 .brand small,.brand-subtitle{font-size:10.5px;color:var(--muted);font-weight:700;display:block}
 .actions{display:flex;gap:7px}
 .round{
@@ -131,6 +134,10 @@ header{
   font-size:11px;font-weight:800;box-shadow:var(--shadow);
 }
 .quick-btn span{font-size:18px}
+.install-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:12px 15px;border-radius:20px;margin:12px 0;
+}
 .spiritual{
   padding:16px 18px;margin:14px 0;border-radius:23px;
   background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow);
@@ -363,8 +370,8 @@ textarea.input{min-height:85px;resize:vertical}
   text-align:center;background:var(--solid);animation:pop .4s ease;
 }
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.welcome-logo{width:68px;height:68px;border-radius:22px;margin:0 auto 12px;font-size:30px}
-.welcome-card h1{font-size:20px;margin:6px 0 2px;direction:ltr;color:var(--accent)}
+.welcome-logo{width:74px;height:74px;border-radius:22px;margin:0 auto 12px}
+.welcome-card h1{font-size:20px;margin:6px 0 2px;color:var(--accent)}
 .welcome-card .ayah{
   background:var(--accent-soft);border:1px solid var(--stroke);
   border-radius:18px;padding:12px;font-size:19px;margin:12px 0;
@@ -403,9 +410,9 @@ textarea.input{min-height:85px;resize:vertical}
 <body data-palette="sage">
 <div id="welcome">
   <div class="welcome-card">
-    <div class="welcome-logo">📚</div>
+    <div class="welcome-logo" id="welcomeAppIcon">🎓</div>
     <div class="muted" id="welcomeDate"></div>
-    <h1>ENGINEER IN MAKING</h1>
+    <h1 id="welcomeTitle">مذاكرتي · ENGINEER IN MAKING</h1>
     <div class="brand-subtitle">هدفنا كلية الهندسة بإذن الله</div>
     <div class="ayah" id="welcomeAyah">﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ۝ وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ ﴾</div>
     <p class="dua" id="welcomeDua">اللهم بارك لي في وقتي، وافتح عليّ فهمًا وحفظًا وتوفيقًا.</p>
@@ -417,9 +424,9 @@ textarea.input{min-height:85px;resize:vertical}
 <div class="shell">
   <header>
     <div class="brand">
-      <div class="logo">E</div>
+      <div class="logo" id="headerAppIcon">م</div>
       <div>
-        <h1 id="brandTitle">ENGINEER IN MAKING</h1>
+        <h1 id="brandTitle">مذاكرتي · ENGINEER IN MAKING</h1>
         <small>هدف كلية الهندسة · 94%</small>
       </div>
     </div>
@@ -440,6 +447,17 @@ textarea.input{min-height:85px;resize:vertical}
         <span class="pill">🎯 94% إن شاء الله</span>
         <span class="pill">🕌 ثانوية أزهرية علمية</span>
         <span class="pill">📖 القرآن أولا</span>
+      </div>
+    </div>
+
+    <div class="install-strip card" id="installBannerHome">
+      <div>
+        <b style="font-size:12px">📲 تثبيت «مذاكرتي» على الشاشة الرئيسية</b>
+        <div class="muted" id="installStatusText">ثبّت التطبيق بأيقونته جنب تطبيقاتك لتشغيل أسرع وإشعارات أوضح.</div>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn small" id="installAppBtn" onclick="triggerInstallApp()">تثبيت على الهاتف 📲</button>
+        <button type="button" class="btn soft small" id="enableNotifQuickBtn" onclick="togglePrayerNotifications(true)">تفعيل الإشعارات 🔔</button>
       </div>
     </div>
 
@@ -693,6 +711,17 @@ textarea.input{min-height:85px;resize:vertical}
     <div class="section-head"><h3>⚙️ إعدادات رحلتك</h3><small>التعديلات تحفظ على جهازك</small></div>
 
     <div class="card">
+      <b>📲 تثبيت تطبيق «مذاكرتي» ونظام الإشعارات الفعلية</b>
+      <div class="muted" style="margin-top:4px">ثبّت التطبيق على الشاشة الرئيسية بأيقونته، وفعّل إشعارات النظام للصلاة والحصص والمنبهات.</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="btn" onclick="triggerInstallApp()">📲 تثبيت على الشاشة الرئيسية</button>
+        <button type="button" class="btn soft" onclick="togglePrayerNotifications(true)">🔔 تفعيل إشعارات النظام</button>
+        <button type="button" class="btn soft" onclick="sendTestSystemNotification()">🧪 تجربة إشعار فعلي</button>
+      </div>
+      <div class="muted" id="notifPermissionHint" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
       <b>🕌 مركز منبهات الصلاة والصوت والنغمات</b>
       <div class="muted" style="margin-top:4px">تحكم كامل في تشغيل أو إيقاف منبه الصلاة، اختيار النغمة، وقت التنبيه المسبق، والإشعارات.</div>
       <div id="alarmControlSettings"></div>
@@ -775,6 +804,16 @@ textarea.input{min-height:85px;resize:vertical}
 
 <div class="toast" id="toast"></div>
 
+<div class="overlay" id="installGuideModal">
+  <div class="modal" style="text-align:right">
+    <div class="row between"><b>📲 تثبيت تطبيق «مذاكرتي»</b><button type="button" class="btn soft small" onclick="closeInstallGuide()">إغلاق</button></div>
+    <p class="muted" style="font-size:11.5px;margin:10px 0">عشان يظهر التطبيق بأيقونته جنب تطبيقات تليفونك:</p>
+    <div class="bubble">• <b>أندرويد (Chrome / Edge / Samsung):</b> اضغط على قائمة الثلاث نقط (⋮) أعلى الشاشة ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b> أو <b>«تثبيت التطبيق»</b>.</div>
+    <div class="bubble">• <b>آيفون (Safari):</b> اضغط على زر المشاركة (مربع وطالع منه سهم) ثم اختر <b>«إضافة إلى الصفحة الرئيسية»</b>.</div>
+    <button type="button" class="btn" style="width:100%;margin-top:6px" onclick="closeInstallGuide()">تمام، فهمت ✓</button>
+  </div>
+</div>
+
 <div class="overlay" id="alarmModal">
   <div class="modal">
     <div style="font-size:32px;margin-bottom:6px" id="alarmIcon">🔔</div>
@@ -804,7 +843,7 @@ textarea.input{min-height:85px;resize:vertical}
 
 <script>
 'use strict';
-const KEY='engineer_in_making_full_v5';
+const KEY='engineer_in_making_full_v6';
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -868,7 +907,7 @@ const ARC_RADIUS=110;
 const ARC_CIRCUMFERENCE=2*Math.PI*ARC_RADIUS;
 
 const blank=()=>({
-  title:'ENGINEER IN MAKING',
+  title:'مذاكرتي · ENGINEER IN MAKING',
   theme:'light',
   palette:'sage',
   start:today(),
@@ -902,7 +941,292 @@ const blank=()=>({
   notifiedCustomAlarms:{}
 });
 
-let D=blank(),timer=null,seconds=1500,duration=25,running=false,alarmInterval=null,snoozeTimeout=null,flashList=[],flashIndex=0,activeFaqCat='all';
+let D=blank(),timer=null,seconds=1500,duration=25,running=false,alarmInterval=null,snoozeTimeout=null,flashList=[],flashIndex=0,activeFaqCat='all',deferredInstallPrompt=null,appIconDataUrl='';
+
+function buildStudyIconDataUrl(size=512){
+  try{
+    const c=document.createElement('canvas');
+    c.width=size;c.height=size;
+    const ctx=c.getContext('2d');
+    const pad=size*0.04;
+    const rad=size*0.24;
+
+    const bgGrad=ctx.createLinearGradient(0,0,size,size);
+    bgGrad.addColorStop(0,'#1b4fd8');
+    bgGrad.addColorStop(0.55,'#0f2c85');
+    bgGrad.addColorStop(1,'#09184d');
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(pad,pad,size-pad*2,size-pad*2,rad);
+    ctx.fillStyle=bgGrad;
+    ctx.fill();
+
+    const goldGrad=ctx.createLinearGradient(0,0,size,size);
+    goldGrad.addColorStop(0,'#ffe58f');
+    goldGrad.addColorStop(0.5,'#e0a82e');
+    goldGrad.addColorStop(1,'#b57910');
+    ctx.lineWidth=size*0.028;
+    ctx.strokeStyle=goldGrad;
+    ctx.stroke();
+    ctx.restore();
+
+    const barColors=['#4da3ff','#3b8ef0','#2b78db','#1e62bd'];
+    const barW=size*0.072;
+    const gap=size*0.022;
+    const baseY=size*0.64;
+    const startX=size*0.51;
+    [0.14,0.20,0.27,0.34].forEach((hRatio,i)=>{
+      const h=size*hRatio;
+      const x=startX+i*(barW+gap);
+      const y=baseY-h;
+      ctx.fillStyle=barColors[i];
+      ctx.beginPath();
+      ctx.roundRect(x,y,barW,h,size*0.015);
+      ctx.fill();
+    });
+
+    ctx.save();
+    ctx.strokeStyle=goldGrad;
+    ctx.lineWidth=size*0.032;
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+    ctx.beginPath();
+    ctx.moveTo(size*0.48,size*0.54);
+    ctx.quadraticCurveTo(size*0.68,size*0.44,size*0.79,size*0.23);
+    ctx.stroke();
+    ctx.fillStyle=goldGrad;
+    ctx.beginPath();
+    ctx.moveTo(size*0.82,size*0.18);
+    ctx.lineTo(size*0.70,size*0.24);
+    ctx.lineTo(size*0.82,size*0.33);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    const capY=size*0.29;
+    const capCX=size*0.42;
+    ctx.fillStyle=goldGrad;
+    ctx.beginPath();
+    ctx.moveTo(capCX,capY-size*0.10);
+    ctx.lineTo(capCX+size*0.22,capY);
+    ctx.lineTo(capCX,capY+size*0.10);
+    ctx.lineTo(capCX-size*0.22,capY);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle='#14389c';
+    ctx.beginPath();
+    ctx.roundRect(capCX-size*0.10,capY+size*0.03,size*0.20,size*0.11,size*0.02);
+    ctx.fill();
+    ctx.strokeStyle=goldGrad;
+    ctx.lineWidth=size*0.016;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(capCX-size*0.17,capY+size*0.01);
+    ctx.lineTo(capCX-size*0.17,capY+size*0.17);
+    ctx.stroke();
+    ctx.fillStyle=goldGrad;
+    ctx.beginPath();
+    ctx.arc(capCX-size*0.17,capY+size*0.185,size*0.022,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    const bookY=size*0.64;
+    ctx.fillStyle='#fff6df';
+    ctx.beginPath();
+    ctx.moveTo(size*0.17,bookY-size*0.08);
+    ctx.quadraticCurveTo(size*0.33,bookY-size*0.12,size*0.50,bookY-size*0.06);
+    ctx.quadraticCurveTo(size*0.67,bookY-size*0.12,size*0.83,bookY-size*0.08);
+    ctx.lineTo(size*0.83,bookY+size*0.08);
+    ctx.quadraticCurveTo(size*0.67,bookY+size*0.04,size*0.50,bookY+size*0.10);
+    ctx.quadraticCurveTo(size*0.33,bookY+size*0.04,size*0.17,bookY+size*0.08);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle=goldGrad;
+    ctx.lineWidth=size*0.02;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle='#ffe89e';
+    ctx.font=`900 ${Math.round(size*0.115)}px Cairo, sans-serif`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('مذاكرتي',size*0.50,size*0.855);
+    ctx.restore();
+
+    return c.toDataURL('image/png');
+  }catch(e){
+    return '';
+  }
+}
+
+function setupPWAAndIcons(){
+  appIconDataUrl=buildStudyIconDataUrl(512);
+  if(appIconDataUrl){
+    const imgHtml=`<img src="${appIconDataUrl}" alt="مذاكرتي">`;
+    if($('welcomeAppIcon'))$('welcomeAppIcon').innerHTML=imgHtml;
+    if($('headerAppIcon'))$('headerAppIcon').innerHTML=imgHtml;
+
+    let appleLink=document.querySelector('link[rel="apple-touch-icon"]');
+    if(!appleLink){
+      appleLink=document.createElement('link');
+      appleLink.rel='apple-touch-icon';
+      document.head.appendChild(appleLink);
+    }
+    appleLink.href=appIconDataUrl;
+
+    let iconLink=document.querySelector('link[rel="icon"]');
+    if(!iconLink){
+      iconLink=document.createElement('link');
+      iconLink.rel='icon';
+      document.head.appendChild(iconLink);
+    }
+    iconLink.href=appIconDataUrl;
+
+    const manifestObj={
+      name:'مذاكرتي · ENGINEER IN MAKING',
+      short_name:'مذاكرتي',
+      start_url:'./',
+      display:'standalone',
+      background_color:'#eef3f1',
+      theme_color:'#2b6e5d',
+      dir:'rtl',
+      lang:'ar',
+      icons:[
+        {src:appIconDataUrl,sizes:'192x192',type:'image/png',purpose:'any maskable'},
+        {src:appIconDataUrl,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+      ]
+    };
+    try{
+      const mBlob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
+      const mUrl=URL.createObjectURL(mBlob);
+      let mLink=document.querySelector('link[rel="manifest"]');
+      if(!mLink){
+        mLink=document.createElement('link');
+        mLink.rel='manifest';
+        document.head.appendChild(mLink);
+      }
+      mLink.href=mUrl;
+    }catch(e){}
+  }
+
+  if('serviceWorker' in navigator && window.isSecureContext){
+    const swCode=`
+      self.addEventListener('install',e=>self.skipWaiting());
+      self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+      self.addEventListener('notificationclick',e=>{
+        e.notification.close();
+        e.waitUntil(
+          self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
+            if(list.length)return list[0].focus();
+            return self.clients.openWindow('./');
+          })
+        );
+      });
+    `;
+    try{
+      const swBlob=new Blob([swCode],{type:'application/javascript'});
+      const swUrl=URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(()=>{});
+    }catch(e){}
+  }
+
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();
+    deferredInstallPrompt=e;
+    updateInstallUI();
+  });
+
+  window.addEventListener('appinstalled',()=>{
+    deferredInstallPrompt=null;
+    updateInstallUI();
+    toast('تم تثبيت «مذاكرتي» على الشاشة الرئيسية ✅');
+  });
+
+  updateInstallUI();
+}
+
+function updateInstallUI(){
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  const statusEl=$('installStatusText');
+  const btnEl=$('installAppBtn');
+  if(isStandalone){
+    if(statusEl)statusEl.textContent='التطبيق مثبت بالفعل على الشاشة الرئيسية بأيقونة «مذاكرتي» ✅';
+    if(btnEl){btnEl.textContent='مثبّت ✓';btnEl.classList.add('soft')}
+  }else if(deferredInstallPrompt){
+    if(statusEl)statusEl.textContent='جاهز للتثبيت المباشر على الشاشة الرئيسية بضغطة واحدة.';
+    if(btnEl)btnEl.textContent='تثبيت «مذاكرتي» 📲';
+  }else{
+    if(statusEl)statusEl.textContent='ثبّت التطبيق بأيقونته جنب تطبيقاتك لتشغيل أسرع وإشعارات أوضح.';
+    if(btnEl)btnEl.textContent='تثبيت على الهاتف 📲';
+  }
+  updateNotifPermissionHint();
+}
+
+async function triggerInstallApp(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const res=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    updateInstallUI();
+    if(res?.outcome==='accepted')toast('جاري تثبيت «مذاكرتي»...');
+    return;
+  }
+  $('installGuideModal').classList.add('show');
+}
+
+function closeInstallGuide(){
+  $('installGuideModal').classList.remove('show');
+}
+
+function updateNotifPermissionHint(){
+  const hint=$('notifPermissionHint');
+  if(!hint)return;
+  if(!('Notification' in window)){
+    hint.textContent='المتصفح الحالي لا يدعم إشعارات النظام المباشرة.';
+    return;
+  }
+  const perm=Notification.permission;
+  const stateLabel=perm==='granted'?'مسموح ✅':perm==='denied'?'محظور من المتصفح ⛔':'بانتظار الإذن ⏳';
+  hint.textContent=`حالة إذن إشعارات النظام: ${stateLabel} · الإشعارات داخل التطبيق: ${D.prayerNotifEnabled?'مفعلة 🔔':'غير مفعلة 🔕'}`;
+}
+
+async function sendSystemNotification(title,body,tag='modhakarti-alert'){
+  if(!D.prayerNotifEnabled || !('Notification' in window))return;
+  if(Notification.permission!=='granted')return;
+  try{
+    if('serviceWorker' in navigator && navigator.serviceWorker.ready){
+      const reg=await navigator.serviceWorker.ready;
+      if(reg && typeof reg.showNotification==='function'){
+        await reg.showNotification(title,{
+          body,
+          icon:appIconDataUrl||undefined,
+          badge:appIconDataUrl||undefined,
+          tag,
+          renotify:true,
+          vibrate:[200,100,200]
+        });
+        return;
+      }
+    }
+  }catch(e){}
+  try{
+    new Notification(title,{body,icon:appIconDataUrl||undefined,tag});
+  }catch(e){}
+}
+
+async function sendTestSystemNotification(){
+  await togglePrayerNotifications(true);
+  if('Notification' in window && Notification.permission==='granted'){
+    await sendSystemNotification('مذاكرتي · إشعار فعلي ✅','نظام الإشعارات شغال تمامًا معك يا عمر.','modhakarti-test');
+    toast('تم إرسال إشعار اختبار فعلي 🔔');
+  }
+}
 
 function load(){
   try{
@@ -1149,9 +1473,7 @@ function openAlarmModal(title,body,kind='prayer'){
   playAlarmTone(false);
   clearInterval(alarmInterval);
   alarmInterval=setInterval(()=>playAlarmTone(false),3500);
-  if(D.prayerNotifEnabled && 'Notification' in window && Notification.permission==='granted'){
-    try{new Notification(title,{body,silent:false})}catch(e){}
-  }
+  sendSystemNotification(title,body,`modhakarti-${kind}`);
 }
 
 function stopAlarmModal(){
@@ -1235,7 +1557,7 @@ function renderAlarmControlHTML(){
           <b>${sOn?'شغال':'مكتوم'}</b>
         </button>
         <button type="button" class="alarm-chip-btn ${nOn?'on':''}" onclick="togglePrayerNotifications(!D.prayerNotifEnabled)">
-          <span>📲 إشعارات المتصفح</span>
+          <span>📲 إشعارات النظام</span>
           <b>${nOn?'مفعلة':'غير مفعلة'}</b>
         </button>
         <button type="button" class="alarm-chip-btn" onclick="openAlarmModal('🕌 تجربة منبه الصلاة','نغمة التنبيه الحالية جاهزة لصلاة ${getNextPrayerInfo().prayer.name}','prayer')">
@@ -1282,6 +1604,7 @@ function renderAlarmControlHTML(){
 
 function renderAlarmCenters(){
   if($('alarmControlSettings'))$('alarmControlSettings').innerHTML=renderAlarmControlHTML();
+  updateNotifPermissionHint();
 }
 
 function syncCityFromQuick(){
@@ -1466,7 +1789,7 @@ function checkAlertsClock(){
         persist();
         openAlarmModal(
           `🕌 حان الآن وقت صلاة ${p.name}`,
-          `قوم صلي فرض ${p.name} (${format12Ar(raw)}) · ENGINEER IN MAKING`,
+          `قوم صلي فرض ${p.name} (${format12Ar(raw)}) · مذاكرتي`,
           'prayer'
         );
       }
@@ -1521,14 +1844,14 @@ async function togglePrayerNotifications(checked){
       D.prayerNotifEnabled=true;
     }else{
       D.prayerNotifEnabled=false;
-      toast('إشعارات المتصفح محظورة؛ فعّلها من إعدادات المتصفح');
+      toast('إشعارات النظام محظورة؛ فعّلها من إعدادات المتصفح');
     }
   }else{
     D.prayerNotifEnabled=!!checked;
   }
   persist();
   renderAlarmCenters();
-  if(D.prayerNotifEnabled)toast('تم تفعيل إشعارات المتصفح ✅');
+  if(D.prayerNotifEnabled)toast('تم تفعيل إشعارات النظام الفعلية ✅');
 }
 
 async function syncPrayerTimes(showMsg=false){
@@ -1970,7 +2293,7 @@ function editClass(wd,i){
 
 function removeClass(wd,i){D.schedule[wd].splice(i,1);persist();renderSettingsSchedule()}
 function resetSchedule(){if(!confirm('استعادة جدول الحصص الافتراضي؟'))return;D.schedule=structuredClone(defaultSchedule);persist();renderSettingsSchedule();toast('تم استعادة الجدول')}
-function saveTitle(){D.title=$('journeyName').value.trim()||'ENGINEER IN MAKING';$('brandTitle').textContent=D.title;persist();toast('تم حفظ الاسم')}
+function saveTitle(){D.title=$('journeyName').value.trim()||'مذاكرتي · ENGINEER IN MAKING';$('brandTitle').textContent=D.title;persist();toast('تم حفظ الاسم')}
 function saveStudyHours(){D.wakeTime=$('wakeTime').value||'06:30';D.sleepTime=$('sleepTime').value||'23:30';persist();toast('تم حفظ أوقات يومك')}
 function saveDates(){D.start=$('startDate').value;D.review=$('reviewDate').value;D.exam=$('examDate').value;D.end=$('endDate').value;persist();renderCountdown();toast('تم حفظ المواعيد')}
 
@@ -1978,7 +2301,7 @@ function exportBackup(){
   const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url;a.download='engineer-in-making-backup-'+today()+'.json';
+  a.href=url;a.download='modhakarti-backup-'+today()+'.json';
   a.click();URL.revokeObjectURL(url);
   toast('تم تجهيز النسخة الاحتياطية');
 }
@@ -2081,6 +2404,7 @@ function sendAI(){
 function renderAll(){
   renderHome();
   renderAlarmCenters();
+  updateInstallUI();
   if($('plan').classList.contains('active'))renderPlan();
   if($('syllabus').classList.contains('active'))renderSyllabus();
   if($('notes').classList.contains('active'))renderNotes();
@@ -2089,6 +2413,7 @@ function renderAll(){
 
 function init(){
   load();
+  setupPWAAndIcons();
   setTheme(D.theme||'light');
   setPalette(D.palette||'sage');
   if($('startAppBtn'))$('startAppBtn').addEventListener('click',dismissWelcome);
@@ -2097,7 +2422,7 @@ function init(){
   spiritualRender();
   ensureDay(today());
   carryoverUnfinishedBacklog();
-  $('brandTitle').textContent=D.title||'ENGINEER IN MAKING';
+  $('brandTitle').textContent=D.title||'مذاكرتي · ENGINEER IN MAKING';
   renderAll();
   renderSettings();
   renderAssistant();
