@@ -693,7 +693,7 @@ body.dark .comp-stream{background:rgba(0,0,0,.18)}
       </button>
       <button type="button" class="quick-btn" onclick="go('syllabus')">
         <span class="quick-icon-box"><span class="em">📚</span></span>
-        <span>المتراكم</span>
+        <span>المناهج والمواد</span>
       </button>
     </div>
 
@@ -925,14 +925,14 @@ body.dark .comp-stream{background:rgba(0,0,0,.18)}
     </div>
   </section>
 
-  <!-- صفحة المتراكم -->
+  <!-- صفحة المناهج والمواد -->
   <section class="page" id="syllabus">
     <div class="bubble">
       <span class="em" style="font-size:18px">📚</span>
       <span>المتراكم بيتحل بالتدرّج، مش بالاندفاع. درس واحد تفهمه وتحل عليه أحسن من خمس دروس بسرعة.</span>
     </div>
     <div class="section-head">
-      <h3>المتراكم والمواد</h3>
+      <h3>المناهج والمواد</h3>
       <button type="button" class="btn soft small" onclick="resetAllBacklog()">
         <span class="em">🔄</span>
         <span>إعادة ضبط كل المتراكم</span>
@@ -1578,7 +1578,7 @@ function setupPWAAndNotifications(){
         {name:'إضافة مهمة سريعة',short_name:'مهمة جديدة',description:'افتح خطة اليوم وأضف مهمة فوراً',url:'./?shortcut=add_task',icons:iconEntry},
         {name:'بدء جلسة تركيز',short_name:'جلسة تركيز',description:'افتح عداد التركيز الذهني مباشرة',url:'./?shortcut=focus',icons:iconEntry},
         {name:'مواقيت الصلاة والخطة',short_name:'الصلاة والخطة',description:'تابع مواقيت الصلاة والعد التنازلي وخطة اليوم',url:'./?shortcut=plan',icons:iconEntry},
-        {name:'المتراكم والمواد',short_name:'المتراكم',description:'تابع دروس المتراكم ونسب الإنجاز',url:'./?shortcut=syllabus',icons:iconEntry}
+        {name:'المناهج والمواد',short_name:'المناهج',description:'تابع المواد والدروس ونسب الإنجاز',url:'./?shortcut=syllabus',icons:iconEntry}
       ]
     };
     try{
@@ -1758,7 +1758,7 @@ function picksFor(date){
   for(const cat of ['science','azhari','culture']){
     if(out.length>=maxPicks)break;
     const s=Object.keys(D.backlog).find(x=>groupFor(x)===cat&&!used.has(x)&&pendingLessons(x).length);
-    if(s){out.push({subject:s,lesson:pendingLessons(x)[0]});used.add(s)}
+    if(s){out.push({subject:s,lesson:pendingLessons(s)[0]});used.add(s)}
   }
   D.backlogPicksByDay=D.backlogPicksByDay||{};
   D.backlogPicksByDay[date]=out;
@@ -1781,8 +1781,9 @@ function buildClassSlotsForDate(date){
 }
 
 function ensureDay(date){
-  if(tasks(date).length>=13)return;
-  D.tasks=D.tasks.filter(t=>t.date!==date);
+  // Create a daily plan only once. Never erase a partially completed plan or manual tasks.
+  if(tasks(date).length>0)return;
+  D.tasks=D.tasks||[];
   const add=(text,group,kind,extra={})=>D.tasks.push({id:uid(),date,text,group,kind,done:false,...extra});
 
   add('إنجاز ورد القرآن الكريم','quran','القرآن',{stage:'quran'});
@@ -1794,9 +1795,9 @@ function ensureDay(date){
     const p=picks[i];
     if(p){
       const key=p.subject+'|'+p.lesson;
-      add(`متراكم ${p.subject}: ${p.lesson}`,'backlog','المتراكم',{backlogKey:key,subject:p.subject,lesson:p.lesson});
+      add(`متراكم ${p.subject}: ${p.lesson}`,'backlog','المناهج والمواد',{backlogKey:key,subject:p.subject,lesson:p.lesson});
     }else{
-      add('مراجعة وتثبيت درس من المتراكم','backlog','المتراكم');
+      add('مراجعة وتثبيت درس من المنهج','backlog','المناهج والمواد');
     }
   }
 
@@ -2247,7 +2248,7 @@ function setLessonQuickAlarm(subject,timeStr){
 }
 
 function getCurrentTask(date=today()){return tasks(date).find(t=>!t.done)||null}
-function groupLabel(t){return t.group==='quran'?'القرآن الكريم':t.group==='classes'?'حصص اليوم':t.group==='backlog'?'المتراكم':'خطوات اليوم'}
+function groupLabel(t){return t.group==='quran'?'القرآن الكريم':t.group==='classes'?'حصص اليوم':t.group==='backlog'?'المناهج والمواد':'خطوات اليوم'}
 
 function taskHTML(t){
   return `<div class="task ${t.done?'done':''}">
@@ -2261,12 +2262,19 @@ function taskHTML(t){
 function renderTaskGroups(list){
   ensureDay(today());
   const sourceList=(list && list.length)?list:tasks(today());
-  const groups=[['quran','📖 ورد القرآن'],['classes','🏫 حصص اليوم'],['backlog','📚 المتراكم'],['daily_steps','⚡ خطوات اليوم'],['manual','📌 مهام مضافة']];
+  const groups=[['quran','📖 ورد القرآن'],['classes','🏫 حصص اليوم'],['backlog','📚 المناهج والمواد'],['daily_steps','⚡ خطوات اليوم'],['manual','📌 مهام مضافة']];
   return groups.map(([g,lbl])=>{
     const arr=sourceList.filter(t=>t.group===g);
     if(!arr.length)return '';
     return `<div><div class="task-group-title"><span>${lbl}</span><small class="muted">${arr.filter(x=>x.done).length} / ${arr.length}</small></div>${arr.map(taskHTML).join('')}</div>`;
   }).join('') || '<div class="empty">لا توجد مهام مطابقة للفلتر الحالي.</div>';
+}
+
+function deleteTask(id){
+  const task=D.tasks.find(t=>t.id===id);
+  if(!task || task.group!=='manual')return;
+  D.tasks=D.tasks.filter(t=>t.id!==id);
+  persist();renderAll();toast('تم حذف المهمة');
 }
 
 function toggleTask(id,v){
@@ -2827,7 +2835,7 @@ function resetAll(){
 }
 
 const FAQ_ITEMS=[
-  {id:'q1',cat:'study',badge:'📚 المتراكم',q:'أبدأ بالمتراكم إزاي من غير ما أتوه؟',pool:['امسك درس واحد بس دلوقتي، افهم فكرته الأساسية، وحل عليه كام سؤال بإيدك. بعدها شوف اللي وراه.','خلي تركيزك على درس واحد في اللحظة دي؛ أول ما يخلص هتحس إن الحمل خف.']},
+  {id:'q1',cat:'study',badge:'📚 المناهج والمواد',q:'أبدأ بالمتراكم إزاي من غير ما أتوه؟',pool:['امسك درس واحد بس دلوقتي، افهم فكرته الأساسية، وحل عليه كام سؤال بإيدك. بعدها شوف اللي وراه.','خلي تركيزك على درس واحد في اللحظة دي؛ أول ما يخلص هتحس إن الحمل خف.']},
   {id:'q2',cat:'study',badge:'🏫 حصص اليوم',q:'أرتب مذاكرة حصة النهارده والحل ازاي؟',pool:['راجع الفكرة اللي اتشرحت النهارده وحل عليها أسئلة مباشرة وهي لسه حاضرة في دماغك.','ابدأ بالشرح والأسئلة المباشرة الأول، وبعدين كمل أفكار أعلى أو متراكم.']},
   {id:'q3',cat:'study',badge:'🗂️ تنظيم',q:'أعمل إيه لو تراكمت عليّا كذا مادة؟',pool:['متجمعهمش في دماغك كلهم؛ خد مادة واحدة ودرس واحد، خلصه واقفله، وبعدها انتقل للي بعده.','وزّع الدروس على أيامك بالتدريج حسب أولوية المنهج والحصص.']},
   {id:'q4',cat:'study',badge:'✍️ حل الأسئلة',q:'أحل أسئلة إزاي من غير ما أغلط كتير؟',pool:['اقرأ السؤال بهدوء وحدد المطلوب والمعطيات قبل ما تختار، ولو غلطت افهم السبب واكتبه في الدفتر.','حل بإيدك من غير استعجال، وراجع سبب الغلط أول بأول عشان متكررش نفس الفكرة.']},
